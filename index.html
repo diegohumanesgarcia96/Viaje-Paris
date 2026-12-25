@@ -2,8 +2,10 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Del castillo a París, 26 al 30 de diciembre</title>
 <meta name="description" content="Nuestro viaje en familia: dos noches de parques y dos de París.">
-<meta property="og:title" content="Del castillo a París"><meta property="og:description" content="Cinco días, seis viajeros. Del 26 al 30 de diciembre."><meta property="og:type" content="website">
+<meta property="og:title" content="Del castillo a París"><meta property="og:description" content="Cinco días, seis viajeros. Del 26 al 30 de diciembre."><meta property="og:type" content="website"><meta property="og:url" content="https://diegohumanesgarcia96.github.io/Viaje-Paris/"><meta property="og:locale" content="es_ES">
+<meta property="og:image" content="https://diegohumanesgarcia96.github.io/Viaje-Paris/portada.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Un castillo de cuento y la torre Eiffel junto al mismo río"><meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1C1B5A"><meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icono-180.png"><meta name="apple-mobile-web-app-title" content="París">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%231C1B5A%22/%3E%3Cpath%20d%3D%22M32%206L36%2025L55%2032L36%2039L32%2058L28%2039L9%2032L28%2025Z%22%20fill%3D%22%23FFC94D%22/%3E%3C/svg%3E"><style>/* required styles */
 
 .leaflet-pane,
@@ -865,6 +867,7 @@ footer{background:#D4233F;padding:48px 0 max(48px,env(safe-area-inset-bottom));-
 <div><dt>Vuelo de vuelta</dt><dd><b>AF1100</b>, miércoles 30, 17:00. París CDG Terminal 2F a Madrid, 19:10.</dd></div>
 <div><dt>Hotel del parque</dt><dd><b>Disney Newport Bay Club</b>, noches del 26 y el 27, con desayuno.</dd></div>
 <div><dt>Hotel de París</dt><dd><b>NH París Opéra Faubourg</b>, 49-51 Rue La Fayette. Noches del 28 y el 29, con desayuno. <a href="tel:+33142850544">+33 1 42 85 05 44</a></dd></div>
+<div><dt>En el móvil</dt><dd><span id="off">Para tenerla sin conexión, abridla una vez con internet en Safari o Chrome.</span> Para ponerla en la pantalla de inicio: menú Compartir en iPhone o menú de tres puntos en Android, y «Añadir a pantalla de inicio».</dd></div>
 <div><dt>En la mochila</dt><dd>Documentación, tarjeta de embarque, batería externa, abrigo, guantes y paraguas.</dd></div>
 <div><dt>Emergencias</dt><dd><a href="tel:112">112</a>, gratis desde cualquier móvil en Francia.</dd></div></dl></div></section>
 </main>
@@ -901,6 +904,9 @@ var KEY='viaje-paris-2026',saved={},boxes=[].slice.call(document.querySelectorAl
 try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 function count(){var n=boxes.filter(function(b){return !b.checked}).length;$('count').textContent=n===0?'Todo reservado. A disfrutar.':n===1?'Queda 1 reserva':'Quedan '+n+' reservas'}
 boxes.forEach(function(b){b.checked=saved[b.dataset.k]===true;b.addEventListener('change',function(){saved[b.dataset.k]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}count()})});count();
+
+/* Copia sin conexión */
+if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').then(function(){return navigator.serviceWorker.ready}).then(function(){$('off').textContent='El itinerario ya está guardado en este móvil y se abre sin conexión. El mapa y las esperas sí necesitan internet.'}).catch(function(){})}catch(e){}
 
 /* Torre */
 var lamp=$('lamp'),tue=$('dia-29');
